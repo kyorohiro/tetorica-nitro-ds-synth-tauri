@@ -78,3 +78,10 @@ database and DS FreeBIOS have their own notices in
 `dist/sources/2sf/skyemu-2sf-notices.txt`.
 
 [Tetorica Web source](https://github.com/kyorohiro/hello_ymfm_wasm/tree/main/docs/synth-nitro-ds)
+
+## macOS DMG notarization
+
+Run `./deploy_mac.sh` with `APPLE_PASSWORD` set in the environment to build and notarize the signed disk images.
+Use `./deploy_mac.sh --notarize-only` to process existing signed images for the configured version without rebuilding.
+DMG submission can also use a Keychain profile set via `NOTARY_PROFILE`. Valid stapled tickets skip submission.
+Stapling updates each DMG in place. Distribute only after the signature, ticket and Gatekeeper checks pass.
